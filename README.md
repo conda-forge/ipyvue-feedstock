@@ -3,7 +3,7 @@ About ipyvue-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/ipyvue-feedstock/blob/main/LICENSE.txt)
 
-Home: http://github.com/mariobuikhuizen/ipyvue
+Home: https://github.com/widgetti/ipyvue
 
 Package license: MIT
 

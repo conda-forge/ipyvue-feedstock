@@ -1,5 +1,5 @@
 {% set name = "ipyvue" %}
-{% set version = "3.2.0" %}
+{% set version = "3.2.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,28 +7,34 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: c5980fede0f07c2552bb0d98bb1d42a0406ab31cd029e8730aad5c4f9b988263
+  sha256: eb46868dc15173f5606e14058866135e707599ec3384fc3d187e251e20eacb98
 
 build:
   noarch: python
   number: 0
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
 
 requirements:
   host:
-    - python >=3.6
-    - setuptools
+    - python {{ python_min }}
+    - setuptools >=40.8.0
+    - wheel
     - pip
   run:
-    - python >=3.6
+    - python >={{ python_min }}
     - ipywidgets >=7.0.0
 
 test:
+  requires:
+    - python {{ python_min }}
+    - pip
   imports:
     - ipyvue
+  commands:
+    - pip check
 
 about:
-  home: http://github.com/mariobuikhuizen/ipyvue
+  home: https://github.com/widgetti/ipyvue
   license: MIT
   license_family: MIT
   license_file: LICENSE
