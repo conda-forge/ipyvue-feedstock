@@ -12,23 +12,29 @@ source:
 build:
   noarch: python
   number: 0
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
 
 requirements:
   host:
-    - python >=3.6
-    - setuptools
+    - python {{ python_min }}
+    - setuptools >=40.8.0
+    - wheel
     - pip
   run:
-    - python >=3.6
+    - python >={{ python_min }}
     - ipywidgets >=7.0.0
 
 test:
+  requires:
+    - python {{ python_min }}
+    - pip
   imports:
     - ipyvue
+  commands:
+    - pip check
 
 about:
-  home: http://github.com/mariobuikhuizen/ipyvue
+  home: https://github.com/widgetti/ipyvue
   license: MIT
   license_family: MIT
   license_file: LICENSE
