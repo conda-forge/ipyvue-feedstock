@@ -17,8 +17,9 @@ build:
 requirements:
   host:
     - python {{ python_min }}
-    - setuptools >=40.8.0
-    - wheel
+    - hatchling >=1.27
+    - hatch-jupyter-builder >=0.9.1
+    - jupyter-builder >=1.0.0
     - pip
   run:
     - python >={{ python_min }}
@@ -32,6 +33,9 @@ test:
     - ipyvue
   commands:
     - pip check
+    - test -f $PREFIX/share/jupyter/labextensions/jupyter-vue/package.json
+    - test -f $PREFIX/share/jupyter/nbextensions/jupyter-vue/extension.js
+    - test -f $PREFIX/etc/jupyter/nbconfig/notebook.d/jupyter-vue.json
 
 about:
   home: https://github.com/widgetti/ipyvue
