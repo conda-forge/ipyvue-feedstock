@@ -192,6 +192,3 @@ Feedstock Maintainers
 
 * [@mariobuikhuizen](https://github.com/mariobuikhuizen/)
 
-
-<!-- dummy commit to enable rerendering -->
-
