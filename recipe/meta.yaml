@@ -19,7 +19,6 @@ requirements:
     - python {{ python_min }}
     - hatchling >=1.27
     - hatch-jupyter-builder >=0.9.1
-    - jupyter-builder >=1.0.0
     - pip
   run:
     - python >={{ python_min }}
